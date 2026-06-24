@@ -3,20 +3,20 @@ from typing import Dict, List, Set, Optional
 
 @dataclass(frozen=True)
 class Class:
-    """Represents a university class to be scheduled."""
+  
     id: str
     students: int
     professor: str
 
 @dataclass(frozen=True)
 class Room:
-    """Represents a classroom with a specific seating capacity."""
+   
     id: str
     capacity: int
 
 @dataclass(frozen=True)
 class ScheduleEntry:
-    """Represents a successful scheduling assignment for a class."""
+  
     class_id: str
     time_slot: str
     room_id: str
@@ -24,10 +24,7 @@ class ScheduleEntry:
 
 @dataclass
 class Schedule:
-    """
-    Represents the complete timetable schedule.
-    Provides methods to validate constraints and track current allocations.
-    """
+    
     # Mapping of class_id -> ScheduleEntry
     entries: Dict[str, ScheduleEntry] = field(default_factory=dict)
     # Set of classes that couldn't be scheduled
@@ -39,10 +36,7 @@ class Schedule:
     _group_bookings: Dict[str, Dict[str, str]] = field(default_factory=dict)      # {group_name: {time_slot: class_id}}
     
     def add_entry(self, entry: ScheduleEntry, cls: Class, room: Room, student_groups: Dict[str, List[str]]) -> None:
-        """
-        Adds a scheduling entry and updates indexing structures.
-        Does not perform validation; validation should be done using is_valid_assignment first.
-        """
+    
         self.entries[entry.class_id] = entry
         
         # Update room booking
@@ -67,7 +61,7 @@ class Schedule:
             self.unscheduled.remove(cls.id)
 
     def remove_entry(self, class_id: str, cls: Class, room_id: str, time_slot: str, student_groups: Dict[str, List[str]]) -> None:
-        """Removes a scheduling entry and cleans up index structures (used during backtracking)."""
+       
         if class_id in self.entries:
             del self.entries[class_id]
             
@@ -85,10 +79,7 @@ class Schedule:
         self.unscheduled.add(class_id)
 
     def is_valid_assignment(self, cls: Class, room: Room, time_slot: str, student_groups: Dict[str, List[str]]) -> bool:
-        """
-        Verifies if assigning a class to a room at a given time slot satisfies all constraints.
-        Returns True if valid, False otherwise.
-        """
+        
         # Constraint 4: Every class must fit within room capacity.
         if cls.students > room.capacity:
             return False
@@ -110,11 +101,11 @@ class Schedule:
         return True
 
     def get_total_waste(self) -> int:
-        """Calculates the total wasted capacity across all scheduled rooms."""
+       
         return sum(entry.wasted_seats for entry in self.entries.values())
 
     def format_output(self, all_class_ids: List[str]) -> str:
-        """Formats the schedule details according to the required output specifications."""
+       
         lines = []
         for class_id in all_class_ids:
             if class_id in self.entries:
@@ -131,7 +122,7 @@ class Schedule:
 
 @dataclass
 class InputData:
-    """Container for data loaded from constraints.json."""
+    
     classes: List[Class]
     rooms: List[Room]
     time_slots: List[str]

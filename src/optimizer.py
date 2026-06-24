@@ -10,25 +10,6 @@ class DPRoomOptimizer:
       such that room capacity constraints are satisfied, the number of scheduled classes 
       is maximized (primary objective), and the total wasted capacity is minimized (secondary objective).
       
-    DP Formulation:
-    - Sort classes by size ascending: C = [c_1, ..., c_n]
-    - Sort rooms by capacity ascending: R = [r_1, ..., r_m]
-    - Let dp[i][j] represent the minimum cost of assigning a subset of the first i classes 
-      to a subset of the first j rooms.
-    - We define a composite cost function: Cost = (-count * 1,000,000,000) + waste.
-      This ensures that maximizing the number of scheduled classes is strictly prioritized 
-      over minimizing waste.
-      
-    Recurrence Relation:
-      dp[i][j] = min(
-          dp[i][j-1],                           # Option 1: Skip room j
-          dp[i-1][j],                           # Option 2: Skip class i
-          dp[i-1][j-1] - 1,000,000,000 + waste  # Option 3: Match class i with room j (if capacity(r_j) >= size(c_i))
-      )
-      
-    Complexity:
-      - Time Complexity: O(N * M) where N is the number of classes and M is the number of rooms.
-      - Space Complexity: O(N * M) to store the DP table.
     """
     LARGE_CONSTANT = 1_000_000_000
 

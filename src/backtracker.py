@@ -51,7 +51,7 @@ class BacktrackingSolver:
         return new_sched
 
     def _get_valid_options(self, cls: Class, schedule: Schedule) -> List[Tuple[str, Room]]:
-        """Returns list of valid (time_slot, room) pairs for a class under the current schedule."""
+       
         options = []
         for slot in self.data.time_slots:
             for room in self.data.rooms:
@@ -60,10 +60,7 @@ class BacktrackingSolver:
         return options
 
     def _select_mrv_class(self, unassigned: Set[str], schedule: Schedule) -> Class:
-        """
-        Selects the next class to assign using the Minimum Remaining Values (MRV) heuristic.
-        Breaks ties using the Degree Heuristic, then class size (descending).
-        """
+        
         best_cls: Optional[Class] = None
         min_remaining = float('inf')
         

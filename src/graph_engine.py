@@ -42,10 +42,7 @@ class GraphEngine:
                     self.graph[c2.id].add(c1.id)
 
     def welsh_powell_color(self) -> Dict[str, int]:
-        """
-        Applies Welsh-Powell Graph Coloring to the conflict graph.
-        Returns a dictionary mapping class IDs to color IDs (0, 1, 2, ...).
-        """
+        
         # Step 1: Calculate degree of each node
         degrees = {node: len(neighbors) for node, neighbors in self.graph.items()}
         
@@ -81,9 +78,7 @@ class GraphEngine:
         return colors
 
     def solve(self) -> Schedule:
-        """
-        Schedules classes using Graph Coloring and maps them to time slots and rooms.
-        """
+        
         schedule = Schedule()
         colors = self.welsh_powell_color()
         
