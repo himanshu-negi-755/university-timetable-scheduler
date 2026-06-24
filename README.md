@@ -1,4 +1,4 @@
-# AI-Optimized University Timetable Scheduling System
+# University Timetable Scheduling System
 
 An academic-grade, modular Python implementation of a university timetable scheduling system. The system assigns classes to rooms and time slots while satisfying multiple operational constraints, minimizing room capacity waste, and identifying scheduling conflicts.
 
